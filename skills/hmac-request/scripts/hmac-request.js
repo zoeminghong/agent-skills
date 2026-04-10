@@ -19,7 +19,7 @@
  *   --data     请求体 JSON 字符串（POST/PUT 时使用）
  *   --params   Query 参数字符串，如 "key1=value1&key2=value2"
  *   --header   自定义请求头，JSON 格式，如 '{"X-Custom":"value"}'
- *   --config   配置文件路径（默认 scripts/hmac-config.json）
+ *   --config   配置文件路径（默认 scripts/hmac-.env）
  */
 
 const https = require('https');
@@ -51,7 +51,7 @@ function parseArgs() {
 
 // 加载配置文件
 function loadConfig(configPath) {
-    const defaultPath = path.join(__dirname, 'hmac-config.json');
+    const defaultPath = path.join(__dirname, '.env');
     const filePath = configPath || defaultPath;
 
     if (!fs.existsSync(filePath)) {
@@ -60,7 +60,32 @@ function loadConfig(configPath) {
         process.exit(1);
     }
 
-    const config = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    const content = fs.readFileSync(filePath, 'utf8');
+    const config = {};
+
+    // 支持两种格式：JSON 或 key=value
+    if (content.trim().startsWith('{')) {
+        // JSON 格式
+        Object.assign(config, JSON.parse(content));
+    } else {
+        // key=value 格式
+        content.split('\n').forEach(line => {
+            const trimmed = line.trim();
+            if (trimmed && !trimmed.startsWith('#')) {
+                const [key, ...valueParts] = trimmed.split('=');
+                if (key && valueParts.length > 0) {
+                    // 移除可能的引号
+                    let value = valueParts.join('=').trim();
+                    if ((value.startsWith('"') && value.endsWith('"')) ||
+                        (value.startsWith("'") && value.endsWith("'"))) {
+                        value = value.slice(1, -1);
+                    }
+                    config[key.trim()] = value;
+                }
+            }
+        });
+    }
+
     return config;
 }
 

@@ -23,18 +23,16 @@ version: 1.0.0
 2. HTTP 方法（GET/POST/PUT/DELETE，默认 GET）
 3. 请求体（POST/PUT 时，JSON 格式）
 4. Query 参数（可选）
-5. 配置文件路径（可选，默认 scripts/hmac-config.json）
+5. 配置文件路径（可选，默认 .env）
 6. 是否保存响应到文件（可选）
 
 ## 配置文件格式
 
-JSON 格式，包含 accessKey 和 secretKey：
+key-value 格式，包含 accessKey 和 secretKey：
 
-```json
-{
-  "accessKey": "your-access-key",
-  "secretKey": "your-secret-key"
-}
+```text
+accessKey="your-access-key"
+secretKey="your-secret-key"
 ```
 
 ## 签名算法
@@ -63,4 +61,4 @@ JSON 格式，包含 accessKey 和 secretKey：
 
 - Node.js
 - scripts/hmac-request.js
-- scripts/hmac-config.json（或用户指定的配置文件）
+- .env（或用户指定的配置文件）

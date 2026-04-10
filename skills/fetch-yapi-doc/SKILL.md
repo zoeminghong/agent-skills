@@ -99,17 +99,13 @@ version: 1.0.0
 
 如果 YAPI 需要登录，按以下顺序获取账号密码：
 
-1. **优先从配置文件读取**：读取项目根目录下的 `.env/config.json` 文件中的 `env` 字段
-   ```json
-   {
-     "env": {
-       "YAPI_USERNAME": "your-username",
-       "YAPI_PASSWORD": "your-password"
-     }
-   }
+1. **优先从配置文件读取**：读取项目根目录下的 `scripts/.env` 文件
+   ```text
+      YAPI_USERNAME="your-username"
+      YAPI_PASSWORD="your-password"
    ```
 
-2. **配置不存在时提示用户**：如果配置文件不存在或 `env` 中没有 `YAPI_USERNAME`/`YAPI_PASSWORD`，则提示用户提供账号密码
+2. **配置不存在时提示用户**：如果配置文件不存在或 `scripts/.env` 中没有 `YAPI_USERNAME`/`YAPI_PASSWORD`，则提示用户提供账号密码
 
 ## 依赖检查与自动安装
 
@@ -194,7 +190,7 @@ function checkAndInstallDependencies():
 
 6. **检查登录状态**
    - 如果页面显示登录页面，执行登录流程：
-     a. 读取 `.env/config.json` 中的 `env.YAPI_USERNAME` 和 `env.YAPI_PASSWORD`
+     a. 读取 `scripts/.env` 中的 `YAPI_USERNAME` 和 `YAPI_PASSWORD`
      b. 如果配置存在：使用配置的账号密码自动登录
      c. 如果配置不存在：提示用户提供账号密码，然后登录
    - 如果已登录：继续下一步
@@ -222,12 +218,12 @@ function checkAndInstallDependencies():
 ## 依赖
 
 - **首选**：chrome-devtools MCP 工具（通过 `/install chrome-devtools-mcp` 安装）
-- YAPI 账号密码（配置在 `.env/config.json` 或由用户提供）
+- YAPI 账号密码（配置在 `scripts/.env` 或由用户提供）
 
 ## 注意事项
 
 - 确保 chrome-devtools MCP 服务可用
-- 账号密码优先从 `.env/config.json` 的 `env` 中读取 `YAPI_USERNAME` 和 `YAPI_PASSWORD`
+- 账号密码优先从 `scripts/.env` 读取 `YAPI_USERNAME` 和 `YAPI_PASSWORD`
 - 对于复杂嵌套结构，需要多次点击展开按钮
 - 部分字段可能未定义详细结构，以实际文档为准
 - **此 Skill 严格限制为只读模式，禁止对 YAPI 进行任何修改操作**
