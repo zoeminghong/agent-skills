@@ -1,6 +1,7 @@
 ---
 name: hmac-request
 description: HMAC-SHA256 鉴权的 HTTP API 调用工具，支持交互式输入 URL/Method/Data 参数
+version: 1.0.0
 ---
 
 # HMAC Request Skill

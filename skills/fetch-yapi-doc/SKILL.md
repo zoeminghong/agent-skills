@@ -1,6 +1,7 @@
 ---
 name: fetch-yapi-doc
 description: 使用 chrome-devtools 获取 YAPI 文档的 API 信息，自动解析并整理成结构化的 Markdown 格式文档（只读模式）
+version: 1.0.0
 ---
 
 # Fetch YAPI Doc Skill
